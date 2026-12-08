@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LINKS, CATEGORIES, AUDITOR_VENDOR } from "./data/links.js";
 import { COUNTY, SEARCH_PLACEHOLDER, VENDOR_LABEL } from "./config/county.js";
 import { useCountyApps } from "./data/countyApps.js";
@@ -24,10 +24,25 @@ const buildStamp = BUILD_DATE.toLocaleString("en-US", {
 });
 const buildYear = BUILD_DATE.getFullYear();
 
+// Phone width (the same 560px the stylesheet uses): the county's full search
+// hint doesn't fit in the box there, so a short one is shown instead.
+const PHONE = "(max-width: 560px)";
+function usePhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return phone;
+}
+
 export default function App() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
   const { apps: countyApps } = useCountyApps();
+  const phone = usePhone();
 
   const counts = useMemo(() => {
     const c = { All: LINKS.length };
@@ -78,7 +93,7 @@ export default function App() {
         <input
           className="search"
           type="search"
-          placeholder={SEARCH_PLACEHOLDER}
+          placeholder={phone ? "Search links…" : SEARCH_PLACEHOLDER}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search links"

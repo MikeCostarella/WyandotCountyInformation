@@ -22,6 +22,18 @@ export const KIND_ICON = {
   "Information": "ℹ️",
   "Elections": "🏛️",
   "Liquor Permits": "🍷",
+  "Ambulance Services": "🚑",
+  "Cannabis Licenses": "🌿",
+  "Corrections": "🔒",
+  "Courts": "⚖️",
+  "Data Centers": "🖥️",
+  "Health Insurers": "🛡️",
+  "Hospitals": "🩺",
+  "Income Tax": "💵",
+  "Public Libraries": "📚",
+  "Septic Candidates": "🚽",
+  "Sports Venues": "🏟️",
+  "State Vendors": "💰",
 };
 export const iconFor = (kind) => KIND_ICON[kind] ?? "🔗";
 
